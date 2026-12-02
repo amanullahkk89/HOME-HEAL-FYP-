@@ -21,18 +21,19 @@ import {
 const FALLBACK_HOSPITAL: HospitalSettings = {
   id: 1,
   hospitalName: 'East-City Hospital',
-  departmentName: 'Home Healthcare Coordination Unit',
-  address: 'Plot 14, Hospital Avenue, Sector F-8, Islamabad',
-  city: 'Islamabad',
-  phone: '+92-51-5550100',
+  departmentName: 'Karachi East — Home Healthcare Coordination Unit',
+  address:
+    'Plot No. AS-11 1/2 Ahsanabad Co-operative society sector 2, Infront of mashriqi society, next to the bright nursing college, Ahsanabad 3 Ahsanabad scheme 33, Karachi, 07527',
+  city: 'Karachi',
+  phone: '+92-21-3688-0190',
   supportEmail: 'homeheal@eastcity.org',
-  latitude: 33.7138,
-  longitude: 73.0501,
+  latitude: 25.0018,
+  longitude: 67.1187,
   serviceRadiusKm: 18,
-  locationFreshnessSeconds: 300,
+  locationFreshnessSeconds: 900,
   operatingHours: '07:00 - 22:00 Daily',
   emergencyNotice:
-    'HomeHeal is for scheduled, hospital-approved home nursing services only. For chest pain, severe bleeding, breathing difficulty, or medical emergencies, call 1122 or visit East-City Hospital Emergency immediately.',
+    'HomeHeal is for scheduled, hospital-approved home nursing services only. For chest pain, severe bleeding, breathing difficulty, or medical emergencies, call 1122 or visit East-City Hospital Emergency (Ahsanabad Scheme 33) immediately.',
 };
 
 const ROLE_LABELS: Record<string, string> = {

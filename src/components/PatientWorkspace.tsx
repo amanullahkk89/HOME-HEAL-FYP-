@@ -44,10 +44,11 @@ interface PatientWorkspaceProps {
 }
 
 const PRESET_SECTORS = [
-  { label: 'Sector F-7/2', lat: 33.7215, lng: 73.0568, address: 'House 22, Street 9, Sector F-7/2, Islamabad' },
-  { label: 'Sector F-6/3', lat: 33.7294, lng: 73.0764, address: 'Apartment 4B, Kohsar Lane, Sector F-6/3, Islamabad' },
-  { label: 'Sector F-8/4', lat: 33.7098, lng: 73.0462, address: 'House 7, Street 41, Sector F-8/4, Islamabad' },
-  { label: 'Sector G-9/1', lat: 33.6942, lng: 73.0285, address: 'House 19, Street 12, Sector G-9/1, Islamabad' },
+  { label: 'Mashriqi Society (Sec 2)', lat: 25.001, lng: 67.1165, address: 'House 22, Street 9, Mashriqi Society, Ahsanabad Sector 2, Scheme 33, Karachi' },
+  { label: 'Ahsanabad Sector 3', lat: 24.9968, lng: 67.1142, address: 'Plot B-14, Sector 3, Ahsanabad, Scheme 33, Karachi' },
+  { label: 'Gulshan-e-Maymar', lat: 25.018, lng: 67.1335, address: 'Apartment 4B, Sector X, Gulshan-e-Maymar, Scheme 33, Karachi' },
+  { label: 'Saadi Town (Scheme 33)', lat: 24.9798, lng: 67.1512, address: 'House 14, Street 3, Saadi Town, Scheme 33, Karachi' },
+  { label: 'Gulzar-e-Hijri', lat: 24.9642, lng: 67.1235, address: 'Flat 302, Block B, Gulzar-e-Hijri Sector 15-A, Scheme 33, Karachi' },
 ];
 
 export function PatientWorkspace({
@@ -70,13 +71,13 @@ export function PatientWorkspace({
   // Request Form State (never auto-submitted)
   const [selectedServiceId, setSelectedServiceId] = useState<number>(services[0]?.id ?? 1);
   const [patientAddress, setPatientAddress] = useState<string>(
-    String(session.profile.defaultAddress || 'House 22, Street 9, Sector F-7/2, Islamabad'),
+    String(session.profile.defaultAddress || 'House 22, Street 9, Mashriqi Society, Ahsanabad Sector 2, Scheme 33, Karachi'),
   );
   const [patientLat, setPatientLat] = useState<number>(
-    typeof session.profile.defaultLat === 'number' ? session.profile.defaultLat : 33.7215,
+    typeof session.profile.defaultLat === 'number' ? session.profile.defaultLat : 25.001,
   );
   const [patientLng, setPatientLng] = useState<number>(
-    typeof session.profile.defaultLng === 'number' ? session.profile.defaultLng : 73.0568,
+    typeof session.profile.defaultLng === 'number' ? session.profile.defaultLng : 67.1165,
   );
   const [preferredTimeWindow, setPreferredTimeWindow] = useState<string>('14:00 - 16:00 Today');
   const [patientNotes, setPatientNotes] = useState<string>('');
@@ -899,7 +900,9 @@ export function PatientWorkspace({
               <div className="flex items-start gap-2 text-slate-700">
                 <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
-                  {hospital.address}, {hospital.city}
+                  {hospital.address.toLowerCase().includes(hospital.city.toLowerCase())
+                    ? hospital.address
+                    : `${hospital.address}, ${hospital.city}`}
                 </span>
               </div>
               <div className="flex items-center gap-2 text-slate-700">

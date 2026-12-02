@@ -166,8 +166,12 @@ export function AuthPortal({ hospital, onAuthenticated }: AuthPortalProps) {
                   {hospital?.hospitalName || 'East-City Hospital'}
                 </p>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  {hospital ? `${hospital.address}, ${hospital.city}` : 'Sector F-8, Islamabad'} ·{' '}
-                  {hospital?.operatingHours || '07:00 - 22:00 Daily'}
+                  {hospital
+                    ? hospital.address.toLowerCase().includes(hospital.city.toLowerCase())
+                      ? hospital.address
+                      : `${hospital.address}, ${hospital.city}`
+                    : 'Plot No. AS-11 1/2 Ahsanabad Co-operative society sector 2, Ahsanabad scheme 33, Karachi, 07527'}{' '}
+                  · {hospital?.operatingHours || '07:00 - 22:00 Daily'}
                 </p>
               </div>
             </div>
@@ -209,7 +213,7 @@ export function AuthPortal({ hospital, onAuthenticated }: AuthPortalProps) {
                 </p>
               </div>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
               {demoAccounts.map((acc) => (
                 <button
                   key={acc.id}
@@ -414,7 +418,7 @@ export function AuthPortal({ hospital, onAuthenticated }: AuthPortalProps) {
                       required
                       value={defaultAddress}
                       onChange={(e) => setDefaultAddress(e.target.value)}
-                      placeholder="House 14, Street 5, Sector F-8/3, Islamabad"
+                      placeholder="House 22, Street 9, Mashriqi Society, Ahsanabad Scheme 33, Karachi"
                       className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600"
                     />
                   </div>

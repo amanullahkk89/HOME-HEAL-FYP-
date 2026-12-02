@@ -446,7 +446,7 @@ export function createHomeHealApp(options?: {
             `)
             .run(
               newId,
-              input.defaultAddress?.trim() || `${hospital.city} Sector F-8`,
+              input.defaultAddress?.trim() || `${hospital.city} Ahsanabad Scheme 33`,
               hospital.latitude + 0.008,
               hospital.longitude + 0.006,
               nowIso,
