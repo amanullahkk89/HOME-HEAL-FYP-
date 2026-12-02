@@ -387,13 +387,13 @@ export class HomeHealDatabase {
         ) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `).run(
         'East-City Hospital',
-        'Home Healthcare Coordination Unit',
-        '14 Shahrah-e-Quaid, East City Sector F-8',
-        'Islamabad',
+        'Karachi East Hospital',
+        'Gulshan-e-Iqbal, Karachi East, Sindh',
+        'Karachi',
         '+92-51-555-0190',
         'homeheal@eastcityhospital.example',
-        33.7077,
-        73.0501,
+        24.9218,
+        67.0925,
         18.0,
         900,
         '07:00 - 22:00 Daily',
@@ -494,8 +494,29 @@ export class HomeHealDatabase {
         INSERT INTO patient_profiles (user_id, date_of_birth, default_address, default_lat, default_lng, emergency_contact_name, emergency_contact_phone, mobility_notes, updated_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
       `);
-      insertPatientProfile.run(patient1Id, '1978-04-12', 'House 22, Street 9, Sector F-7/2, Islamabad', 33.7215, 73.0568, 'Sana Hassan', '+92-321-5550299', 'Post-discharge knee surgery recovery, ground floor access.', nowIso);
-      insertPatientProfile.run(patient2Id, '1965-09-03', 'Apartment 4B, Kohsar Lane, Sector F-6/3, Islamabad', 33.7294, 73.0764, 'Usman Noor', '+92-321-5550288', 'Elevator access available; ring bell twice.', nowIso);
+      insertPatientProfile.run(
+  patient1Id,
+  '1978-04-12',
+  'House 22, Street 9, Gulshan-e-Iqbal, Karachi East',
+  24.9200,
+  67.0950,
+  'Sana Hassan',
+  '+92-321-5550299',
+  'Post-discharge knee surgery recovery; ground-floor access.',
+  nowIso
+);
+
+insertPatientProfile.run(
+  patient2Id,
+  '1965-09-03',
+  'Apartment 4B, Gulshan-e-Iqbal, Karachi East',
+  24.9200,
+  67.0950,
+  'Usman Noor',
+  '+92-321-5550288',
+  'Elevator access available; ring bell twice.',
+  nowIso
+);
 
       // Doctor profile
       this.db.prepare(`
@@ -576,9 +597,9 @@ export class HomeHealDatabase {
           patient1Id,
           3,
           nurse1Id,
-          'House 22, Street 9, Sector F-7/2, Islamabad',
-          33.7215,
-          73.0568,
+          'House 22, Street 9, gulshan-e-iqbal, karachi',
+          24.9200,
+          67.0950,
           completedCreated,
           '10:00 - 11:00',
           'Post-operative knee incision dressing change.',
